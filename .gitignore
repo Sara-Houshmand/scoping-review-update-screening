@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# data and generated outputs
+experiments/data/
+experiments/runs/
+experiments/logs/
+experiments/analysis/
+experiments/results*
+experiments/*.docx
+*/outputs*/
+*/app/model/
+*/data/
