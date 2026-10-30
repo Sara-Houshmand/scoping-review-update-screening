@@ -1,7 +1,7 @@
 """
 Manual screening workload per dataset: share of test records auto-excluded, auto-included and
-sent to manual screening. Adaptive DAF from its predictions; TF-IDF + LR at the default 0.5
-threshold has no manual band (flagged records are its auto-included ones).
+sent to manual screening. Adaptive DAF from its predictions; TF-IDF + LR has no manual band
+(flagged records are its auto-included ones).
 
     python workload.py
 """
@@ -31,7 +31,7 @@ def main():
     tf = pd.read_csv(HERE / "analysis" / "per_run.csv")
     tf = tf[(tf["variant"] == "TF-IDF + LR baseline") & tf["test"].isin(TESTS)]
     for r in tf.itertuples():
-        rows.append(dict(dataset=r.dataset, test=r.test, model="TF-IDF + LR (0.5)", records=r.test_records,
+        rows.append(dict(dataset=r.dataset, test=r.test, model="TF-IDF + LR", records=r.test_records,
                          auto_excluded=r.test_records - r.flagged, auto_included=r.flagged, manual=0,
                          included_in_auto_excluded=r.test_included - r.found))
     df = pd.DataFrame(rows)

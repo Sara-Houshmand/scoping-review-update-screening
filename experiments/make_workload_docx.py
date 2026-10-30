@@ -34,7 +34,7 @@ def main():
         t.rows[0].cells[i].text = c
     for r in rows.itertuples():
         review = r.manual + r.auto_included
-        vals = [r.dataset, r.test, "Adaptive DAF" if r.model == "adaptive DAF" else "TF-IDF + LR (threshold 0.5)",
+        vals = [r.dataset, r.test, "Adaptive DAF" if r.model == "adaptive DAF" else "TF-IDF + LR",
                 f"{r.records:,}", pct(r.auto_excluded, r.records), pct(r.auto_included, r.records),
                 pct(r.manual, r.records), f"{100 * review / r.records:.1f}%",
                 f"{r.included_in_auto_excluded} of {int(r.included)}"]
@@ -47,7 +47,7 @@ def main():
                 for run in p.runs:
                     run.font.size = Pt(8)
     doc.add_paragraph("Human review = manual screening + auto-included records (verified by a reviewer). "
-                      "TF-IDF + LR at the default threshold has no manual-screening category.").runs[0].font.size = Pt(8)
+                      "TF-IDF + LR has no manual-screening category.").runs[0].font.size = Pt(8)
     out = HERE / "workload.docx"
     doc.save(out)
     print(rows[["dataset", "test", "model", "records", "auto_excluded", "auto_included", "manual",

@@ -6,7 +6,7 @@ Evaluation, the TF-IDF + logistic regression baseline and statistics for every f
 For each test set (temporal 80/20, park 2025 update, holdout) and each model variant
 (adaptive DAF, adaptive without DAF, manual configuration where it exists, and a TF-IDF +
 logistic regression baseline fitted here on the same training records):
-  * recall on Included / Excluded at the model's own threshold (baseline: p = 0.5)
+  * recall on Included / Excluded at the model's own threshold
   * ROC-AUC and average precision, with a stratified bootstrap 95% CI for the AUC
   * WSS@95 and WSS@100 (work saved over sampling, Cohen et al. 2006): the share of records
     a reviewer can skip when screening in score order until 95% / 100% of the Included
@@ -113,7 +113,7 @@ def tfidf_scores(train, *others):
 
 
 def tfidf_baseline(pool, test):
-    """Fitted on the whole training pool; binary decision at p = 0.5, dispositions at logit +-0.5."""
+    """Fitted on the whole training pool; returns logits, binary decisions and dispositions."""
     (scores,) = tfidf_scores(pool, test)
     return scores, (scores >= 0).astype(int), dispositions(scores, 0.5, -0.5)
 
